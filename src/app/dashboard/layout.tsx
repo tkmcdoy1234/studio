@@ -1,14 +1,21 @@
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarFooter, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import { LayoutDashboard, FileText, Calendar, CheckSquare, User, LogOut, ShieldCheck, Settings } from 'lucide-react';
+import { LayoutDashboard, FileText, Calendar, CheckSquare, User, LogOut, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
+import { currentUser } from '@/lib/mock-data';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const isHR = currentUser.role === 'HR' || currentUser.role === 'Supervisor';
+
   const menuItems = [
     { icon: LayoutDashboard, label: 'Overview', href: '/dashboard' },
     { icon: Calendar, label: 'Attendance', href: '/dashboard/attendance' },
     { icon: FileText, label: 'Leave Requests', href: '/dashboard/leaves' },
-    { icon: CheckSquare, label: 'Approvals', href: '/dashboard/approvals' },
   ];
+
+  // Only show Approvals to HR/Supervisor
+  if (isHR) {
+    menuItems.push({ icon: CheckSquare, label: 'Approvals', href: '/dashboard/approvals' });
+  }
 
   const accountItems = [
     { icon: User, label: 'My Profile', href: '/dashboard/profile' },
@@ -80,12 +87,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <header className="h-16 flex items-center justify-between px-6 border-b bg-white shrink-0">
             <div className="flex items-center gap-4">
               <SidebarTrigger />
-              <h2 className="text-xl font-bold font-headline text-primary">HR Portal</h2>
+              <h2 className="text-xl font-bold font-headline text-primary">{isHR ? 'Admin Console' : 'HR Portal'}</h2>
             </div>
             <Link href="/dashboard/profile" className="flex items-center gap-3 hover:bg-muted/50 p-2 rounded-lg transition-colors">
-              <div className="flex flex-col items-end mr-2">
-                <span className="text-sm font-semibold">Maria Santos</span>
-                <span className="text-xs text-muted-foreground uppercase tracking-tight">Planning Dept</span>
+              <div className="flex flex-col items-end mr-2 text-right">
+                <span className="text-sm font-semibold">{currentUser.name}</span>
+                <span className="text-[10px] text-muted-foreground uppercase tracking-tight font-bold">{currentUser.department}</span>
               </div>
               <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 overflow-hidden">
                 <User className="h-5 w-5 text-primary" />

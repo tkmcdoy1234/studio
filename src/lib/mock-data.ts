@@ -33,12 +33,12 @@ export type AttendanceLog = {
 };
 
 export const currentUser: Employee = {
-  id: 'EMP001',
-  name: 'Maria Santos',
-  role: 'Employee',
-  department: 'Planning & Development',
-  avatar: 'https://picsum.photos/seed/maria/200/200',
-  email: 'm.santos@lgu-city.gov.ph',
+  id: 'HR001',
+  name: 'Admin User',
+  role: 'HR',
+  department: 'Human Resources',
+  avatar: 'https://picsum.photos/seed/hradmin/200/200',
+  email: 'hr.admin@lgu-city.gov.ph',
 };
 
 export const mockLeaveCredits: LeaveCredit[] = [
@@ -101,3 +101,10 @@ export const pendingApprovals: LeaveRequest[] = [
     reason: 'Recovery',
   },
 ];
+
+export const hrStats = {
+  totalEmployees: 142,
+  activeNow: 118,
+  pendingLeaves: 14,
+  lateToday: 5,
+};
