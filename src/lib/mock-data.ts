@@ -33,12 +33,12 @@ export type AttendanceLog = {
 };
 
 export const currentUser: Employee = {
-  id: 'HR001',
-  name: 'Admin User',
-  role: 'HR',
-  department: 'Human Resources',
-  avatar: 'https://picsum.photos/seed/hradmin/200/200',
-  email: 'hr.admin@lgu-city.gov.ph',
+  id: 'EMP001',
+  name: 'Maria Santos',
+  role: 'Employee',
+  department: 'Legal Department',
+  avatar: 'https://picsum.photos/seed/maria/200/200',
+  email: 'm.santos@lgu-city.gov.ph',
 };
 
 export const mockLeaveCredits: LeaveCredit[] = [
