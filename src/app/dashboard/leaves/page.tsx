@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Plus, Info, Heart, Calendar as CalendarIcon } from 'lucide-react';
-import { mockLeaveCredits as initialCredits, mockLeaveRequests as initialRequests } from '@/lib/mock-data';
+import { Plus, Info, Heart, Calendar as CalendarIcon, CheckCircle2 } from 'lucide-react';
+import { mockLeaveCredits as initialCredits, mockLeaveRequests as initialRequests, LeaveRequest } from '@/lib/mock-data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   Dialog,
@@ -73,14 +73,14 @@ export default function LeavesPage() {
       }
     }
 
-    const newRequest = {
+    const newRequest: LeaveRequest = {
       id: `LR${Math.floor(Math.random() * 1000)}`,
       employeeId: 'EMP001',
       employeeName: 'Maria Santos',
       type: formData.type,
       startDate: formData.startDate,
       endDate: formData.endDate,
-      status: 'Pending' as const,
+      status: 'Pending',
       reason: formData.reason,
     };
 
@@ -93,6 +93,70 @@ export default function LeavesPage() {
       description: 'Your leave application has been sent for approval.',
     });
   };
+
+  const renderRequestTable = (filteredRequests: LeaveRequest[]) => (
+    <div className="rounded-md border overflow-hidden">
+      <Table>
+        <TableHeader>
+          <TableRow className="bg-muted/50">
+            <TableHead className="font-bold">Leave Type</TableHead>
+            <TableHead className="font-bold">Duration</TableHead>
+            <TableHead className="font-bold">Status</TableHead>
+            <TableHead className="font-bold">Approved Date</TableHead>
+            <TableHead className="font-bold">Reason</TableHead>
+            <TableHead className="text-right font-bold">Action</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {filteredRequests.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
+                No records found.
+              </TableCell>
+            </TableRow>
+          ) : (
+            filteredRequests.map((req) => (
+              <TableRow key={req.id} className="hover:bg-muted/20 transition-colors">
+                <TableCell className="font-medium">{req.type}</TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <CalendarIcon className="h-3 w-3 text-muted-foreground" />
+                    <span className="text-xs">{req.startDate} to {req.endDate}</span>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <Badge 
+                    variant={req.status === 'Approved' ? 'default' : req.status === 'Pending' ? 'secondary' : 'destructive'}
+                    className={req.status === 'Approved' ? 'bg-accent text-white hover:bg-accent' : ''}
+                  >
+                    {req.status}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  {req.status === 'Approved' && req.approvedDate ? (
+                    <div className="flex items-center gap-2 text-accent font-medium text-xs">
+                      <CheckCircle2 className="h-3 w-3" />
+                      {req.approvedDate}
+                    </div>
+                  ) : (
+                    <span className="text-muted-foreground text-xs">—</span>
+                  )}
+                </TableCell>
+                <TableCell className="max-w-[200px] truncate text-muted-foreground italic text-xs">
+                  "{req.reason}"
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary">
+                    <Info className="h-4 w-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
@@ -213,48 +277,13 @@ export default function LeavesPage() {
               <TabsTrigger value="approved">Approved</TabsTrigger>
             </TabsList>
             <TabsContent value="all">
-              <div className="rounded-md border overflow-hidden">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-muted/50">
-                      <TableHead className="font-bold">Leave Type</TableHead>
-                      <TableHead className="font-bold">Duration</TableHead>
-                      <TableHead className="font-bold">Status</TableHead>
-                      <TableHead className="font-bold">Reason</TableHead>
-                      <TableHead className="text-right font-bold">Action</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {requests.map((req) => (
-                      <TableRow key={req.id} className="hover:bg-muted/20 transition-colors">
-                        <TableCell className="font-medium">{req.type}</TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <CalendarIcon className="h-3 w-3 text-muted-foreground" />
-                            <span className="text-xs">{req.startDate} to {req.endDate}</span>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <Badge 
-                            variant={req.status === 'Approved' ? 'default' : req.status === 'Pending' ? 'secondary' : 'destructive'}
-                            className={req.status === 'Approved' ? 'bg-accent text-white hover:bg-accent' : ''}
-                          >
-                            {req.status}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="max-w-[200px] truncate text-muted-foreground italic text-xs">
-                          "{req.reason}"
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 hover:bg-primary/10 hover:text-primary">
-                            <Info className="h-4 w-4" />
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+              {renderRequestTable(requests)}
+            </TabsContent>
+            <TabsContent value="pending">
+              {renderRequestTable(requests.filter(r => r.status === 'Pending'))}
+            </TabsContent>
+            <TabsContent value="approved">
+              {renderRequestTable(requests.filter(r => r.status === 'Approved'))}
             </TabsContent>
           </Tabs>
         </CardContent>

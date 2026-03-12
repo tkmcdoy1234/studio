@@ -26,6 +26,7 @@ export type LeaveRequest = {
   endDate: string;
   status: 'Pending' | 'Approved' | 'Denied';
   reason: string;
+  approvedDate?: string;
 };
 
 export type AttendanceLog = {
@@ -67,6 +68,7 @@ export const mockLeaveRequests: LeaveRequest[] = [
     endDate: '2024-05-12',
     status: 'Approved',
     reason: 'Family gathering',
+    approvedDate: '2024-05-08',
   },
   {
     id: 'LR002',
