@@ -5,6 +5,10 @@ export type Employee = {
   department: string;
   avatar: string;
   email: string;
+  personalEmail?: string;
+  mobile?: string;
+  emergencyContact?: string;
+  emergencyPhone?: string;
 };
 
 export type LeaveCredit = {
@@ -39,6 +43,10 @@ export const currentUser: Employee = {
   department: 'Legal Department',
   avatar: 'https://picsum.photos/seed/maria/200/200',
   email: 'm.santos@lgu-city.gov.ph',
+  personalEmail: 'maria.santos@email.com',
+  mobile: '+63 912 345 6789',
+  emergencyContact: 'Ricardo Santos (Spouse)',
+  emergencyPhone: '+63 998 765 4321',
 };
 
 export const mockLeaveCredits: LeaveCredit[] = [
