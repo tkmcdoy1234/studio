@@ -53,7 +53,7 @@ function EmployeeDashboard() {
               value={(mockLeaveCredits[0].balance / mockLeaveCredits[0].total) * 100} 
               className="mt-3 h-2 bg-muted"
             />
-            <p className="text-xs text-muted-foreground mt-2">Days available for application</p>
+            <p className="text-xs text-muted-foreground mt-2">Days available (Accruing 1.2/month)</p>
           </CardContent>
         </Card>
 

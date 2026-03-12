@@ -3,8 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Plus, Info } from 'lucide-react';
+import { Plus, Info, Sparkles } from 'lucide-react';
 import { mockLeaveCredits, mockLeaveRequests } from '@/lib/mock-data';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function LeavesPage() {
   return (
@@ -18,6 +19,14 @@ export default function LeavesPage() {
           <Plus className="h-4 w-4 mr-2" /> New Request
         </Button>
       </div>
+
+      <Alert className="bg-primary/5 border-primary/20">
+        <Info className="h-4 w-4 text-primary" />
+        <AlertTitle className="text-primary font-bold">Leave Accrual Policy</AlertTitle>
+        <AlertDescription className="text-sm">
+          As per LGU policy, regular employees earn <strong>1.2 leave credits</strong> per month of service, automatically credited at the end of each billing cycle.
+        </AlertDescription>
+      </Alert>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {mockLeaveCredits.map((credit) => (
