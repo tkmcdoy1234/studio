@@ -1,7 +1,7 @@
 export type Employee = {
   id: string;
   name: string;
-  role: 'Employee' | 'HR' | 'Supervisor';
+  role: 'Employee' | 'HR' | 'Supervisor' | 'Mayor';
   department: string;
   avatar: string;
   email: string;
@@ -38,16 +38,16 @@ export type AttendanceLog = {
 };
 
 export const currentUser: Employee = {
-  id: 'ADM001',
-  name: 'Admin User',
-  role: 'HR',
-  department: 'Human Resources',
-  avatar: 'https://picsum.photos/seed/admin/200/200',
-  email: 'admin.hr@lgu-city.gov.ph',
-  personalEmail: 'admin.personal@email.com',
-  mobile: '+63 917 111 2222',
-  emergencyContact: 'Emergency Contact (Relative)',
-  emergencyPhone: '+63 917 333 4444',
+  id: 'MAYOR-01',
+  name: 'Hon. Roberto Rodriguez',
+  role: 'Mayor',
+  department: 'Office of the Mayor',
+  avatar: 'https://picsum.photos/seed/mayor/200/200',
+  email: 'mayor.rodriguez@lgu-city.gov.ph',
+  personalEmail: 'rodriguez.private@email.com',
+  mobile: '+63 911 222 3333',
+  emergencyContact: 'First Lady Rodriguez',
+  emergencyPhone: '+63 911 444 5555',
 };
 
 export const mockLeaveCredits: LeaveCredit[] = [

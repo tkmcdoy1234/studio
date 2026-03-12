@@ -1,18 +1,163 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { CalendarCheck, Clock, FileText, ChevronRight, ArrowUpRight, Users, UserCheck, AlertCircle } from 'lucide-react';
+import { CalendarCheck, Clock, FileText, ChevronRight, ArrowUpRight, Users, UserCheck, AlertCircle, Landmark, TrendingUp, ShieldAlert } from 'lucide-react';
 import { mockLeaveCredits, mockAttendance, currentUser, hrStats, pendingApprovals } from '@/lib/mock-data';
 import Link from 'next/link';
 
 export default function DashboardPage() {
   const isHR = currentUser.role === 'HR' || currentUser.role === 'Supervisor';
+  const isMayor = currentUser.role === 'Mayor';
+
+  if (isMayor) {
+    return <MayorDashboard />;
+  }
 
   if (isHR) {
     return <HRDashboard />;
   }
 
   return <EmployeeDashboard />;
+}
+
+function MayorDashboard() {
+  return (
+    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-primary font-headline">Good Morning, Mayor Rodriguez</h1>
+          <p className="text-muted-foreground mt-1">Strategic overview of City Government personnel and operations.</p>
+        </div>
+        <div className="bg-primary/10 border border-primary/20 p-4 rounded-xl flex items-center gap-3">
+          <Landmark className="h-8 w-8 text-primary" />
+          <div>
+            <div className="text-xs font-bold text-primary uppercase">Current Period</div>
+            <div className="font-bold">FY 2024 - Q2</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="shadow-md border-none bg-white">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+            <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Workforce Size</CardTitle>
+            <Users className="h-5 w-5 text-primary" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold">{hrStats.totalEmployees}</div>
+            <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+              <TrendingUp className="h-3 w-3 text-green-500" /> +2.4% from last month
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-md border-none bg-white">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+            <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Service Continuity</CardTitle>
+            <UserCheck className="h-5 w-5 text-accent" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold">88.5%</div>
+            <p className="text-xs text-muted-foreground mt-1">Current operational capacity</p>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-md border-none bg-white">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+            <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Exec Approvals</CardTitle>
+            <ShieldAlert className="h-5 w-5 text-amber-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold">4</div>
+            <p className="text-xs text-muted-foreground mt-1">High-priority requests</p>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-md border-none bg-white text-primary">
+          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+            <CardTitle className="text-xs font-bold uppercase tracking-wider">Payroll Status</CardTitle>
+            <CalendarCheck className="h-5 w-5" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold">Active</div>
+            <p className="text-xs font-medium mt-1">Disbursement: 15th & 30th</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-3">
+        <Card className="md:col-span-2 shadow-md">
+          <CardHeader className="flex flex-row items-center justify-between border-b mb-4">
+            <div>
+              <CardTitle className="font-headline text-xl text-primary">High-Priority Personnel Actions</CardTitle>
+              <CardDescription>Items requiring the Approving Officer's final signature</CardDescription>
+            </div>
+            <Link href="/dashboard/approvals">
+              <Button size="sm" className="bg-primary hover:bg-primary/90">View Signature Queue</Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {pendingApprovals.map((approval) => (
+              <div key={approval.id} className="flex items-center justify-between p-4 border rounded-xl hover:bg-primary/5 transition-colors border-l-4 border-l-primary">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                    {approval.employeeName.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="font-bold text-lg">{approval.employeeName}</div>
+                    <div className="text-sm text-muted-foreground font-medium uppercase tracking-tight">{approval.type} • {approval.startDate} to {approval.endDate}</div>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                   <Link href="/dashboard/approvals">
+                    <Button variant="outline" size="sm" className="border-primary text-primary">Review Details</Button>
+                   </Link>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-md">
+          <CardHeader>
+            <CardTitle className="font-headline text-lg text-primary">Department Pulse</CardTitle>
+            <CardDescription>Weekly attendance trends</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+             <div className="space-y-3">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="font-semibold">City Health Office</span>
+                  <span className="text-green-600 font-bold">96%</span>
+                </div>
+                <Progress value={96} className="h-2 bg-muted" />
+             </div>
+             <div className="space-y-3">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="font-semibold">Engineering Dept.</span>
+                  <span className="text-primary font-bold">91%</span>
+                </div>
+                <Progress value={91} className="h-2 bg-muted" />
+             </div>
+             <div className="space-y-3">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="font-semibold">Public Safety</span>
+                  <span className="text-accent font-bold">84%</span>
+                </div>
+                <Progress value={84} className="h-2 bg-muted" />
+             </div>
+             <div className="pt-4 space-y-3">
+               <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-11">
+                 Generate Executive Report
+               </Button>
+               <Button variant="ghost" className="w-full text-muted-foreground text-xs uppercase font-bold tracking-widest">
+                 View Historical Analytics
+               </Button>
+             </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
 }
 
 function EmployeeDashboard() {
