@@ -38,16 +38,16 @@ export type AttendanceLog = {
 };
 
 export const currentUser: Employee = {
-  id: 'EMP001',
-  name: 'Maria Santos',
-  role: 'Employee',
-  department: 'Legal Department',
-  avatar: 'https://picsum.photos/seed/maria/200/200',
-  email: 'm.santos@lgu-city.gov.ph',
-  personalEmail: 'maria.santos@email.com',
-  mobile: '+63 912 345 6789',
-  emergencyContact: 'Ricardo Santos (Spouse)',
-  emergencyPhone: '+63 998 765 4321',
+  id: 'ADM001',
+  name: 'Admin User',
+  role: 'HR',
+  department: 'Human Resources',
+  avatar: 'https://picsum.photos/seed/admin/200/200',
+  email: 'admin.hr@lgu-city.gov.ph',
+  personalEmail: 'admin.personal@email.com',
+  mobile: '+63 917 111 2222',
+  emergencyContact: 'Emergency Contact (Relative)',
+  emergencyPhone: '+63 917 333 4444',
 };
 
 export const mockLeaveCredits: LeaveCredit[] = [
