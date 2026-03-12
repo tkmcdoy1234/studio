@@ -44,6 +44,7 @@ export const currentUser: Employee = {
 export const mockLeaveCredits: LeaveCredit[] = [
   { type: 'Vacation Leave', balance: 12.5, total: 15 },
   { type: 'Sick Leave', balance: 8, total: 15 },
+  { type: 'Wellness Leave', balance: 5, total: 5 },
   { type: 'Force Leave', balance: 5, total: 5 },
   { type: 'Special Privilege', balance: 3, total: 3 },
 ];
