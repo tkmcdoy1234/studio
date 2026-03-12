@@ -1,5 +1,5 @@
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarFooter, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
-import { LayoutDashboard, FileText, Calendar, CheckSquare, MessageCircle, User, LogOut, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, FileText, Calendar, CheckSquare, User, LogOut, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -8,7 +8,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { icon: Calendar, label: 'Attendance', href: '/dashboard/attendance' },
     { icon: FileText, label: 'Leave Requests', href: '/dashboard/leaves' },
     { icon: CheckSquare, label: 'Approvals', href: '/dashboard/approvals' },
-    { icon: MessageCircle, label: 'AI Policy Guide', href: '/dashboard/guide' },
   ];
 
   return (

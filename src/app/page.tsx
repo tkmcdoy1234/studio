@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ShieldCheck, CalendarCheck, Clock, BrainCircuit } from 'lucide-react';
+import { ShieldCheck, CalendarCheck, Clock, FileText } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -31,7 +31,7 @@ export default function Home() {
                   Modern HR Management for LGUs
                 </h1>
                 <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
-                  Streamline leave requests, attendance tracking, and policy accessibility with a modern, secure, and AI-powered platform.
+                  Streamline leave requests, attendance tracking, and administrative workflows with a modern, secure platform.
                 </p>
               </div>
               <div className="space-x-4">
@@ -79,10 +79,10 @@ export default function Home() {
               <Card className="border-none shadow-md hover:shadow-lg transition-shadow">
                 <CardContent className="pt-8 flex flex-col items-center text-center space-y-4">
                   <div className="p-3 rounded-full bg-accent/10">
-                    <BrainCircuit className="h-8 w-8 text-accent" />
+                    <FileText className="h-8 w-8 text-accent" />
                   </div>
-                  <h3 className="text-xl font-bold font-headline">AI Policy Guide</h3>
-                  <p className="text-muted-foreground">Get instant answers to HR policy questions using AI.</p>
+                  <h3 className="text-xl font-bold font-headline">Approvals Workflow</h3>
+                  <p className="text-muted-foreground">Streamlined approval process for supervisors and HR staff.</p>
                 </CardContent>
               </Card>
             </div>

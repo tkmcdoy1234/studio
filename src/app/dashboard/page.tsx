@@ -26,7 +26,9 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">In: {currentAttendance.checkIn}</div>
             <p className="text-xs text-white/80 mt-1">Status: {currentAttendance.status}</p>
             <div className="mt-4 flex gap-2">
-              <Button size="sm" variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-none">Check History</Button>
+              <Link href="/dashboard/attendance">
+                <Button size="sm" variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-none">Check History</Button>
+              </Link>
             </div>
           </CardContent>
         </Card>
@@ -79,14 +81,14 @@ export default function DashboardPage() {
                 Apply for Leave <ArrowUpRight className="h-4 w-4" />
               </Button>
             </Link>
-            <Link href="/dashboard/guide">
-              <Button className="w-full justify-between bg-accent/5 hover:bg-accent/10 text-accent border-none shadow-none font-medium h-12">
-                Ask HR AI Guide <ArrowUpRight className="h-4 w-4" />
-              </Button>
-            </Link>
             <Link href="/dashboard/attendance">
               <Button className="w-full justify-between bg-secondary/30 hover:bg-secondary/50 text-secondary-foreground border-none shadow-none font-medium h-12">
                 File DTR Adjustment <ArrowUpRight className="h-4 w-4" />
+              </Button>
+            </Link>
+            <Link href="/dashboard/approvals">
+              <Button className="w-full justify-between bg-accent/5 hover:bg-accent/10 text-accent border-none shadow-none font-medium h-12">
+                Review Pending Approvals <ArrowUpRight className="h-4 w-4" />
               </Button>
             </Link>
           </CardContent>
