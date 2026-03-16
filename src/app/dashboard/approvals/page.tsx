@@ -16,7 +16,6 @@ export default function ApprovalsPage() {
       <div className="flex gap-4 border-b pb-4">
         <Button variant="ghost" className="bg-primary/10 text-primary font-bold">Leaves (2)</Button>
         <Button variant="ghost" className="text-muted-foreground">Attendance Adjustments (0)</Button>
-        <Button variant="ghost" className="text-muted-foreground">Overtime (0)</Button>
       </div>
 
       <div className="grid gap-6">
