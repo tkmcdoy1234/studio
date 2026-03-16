@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Download, Play, StopCircle } from 'lucide-react';
+import { Clock, Download, Fingerprint, ShieldCheck } from 'lucide-react';
 import { mockAttendance } from '@/lib/mock-data';
 
 export default function AttendancePage() {
@@ -11,7 +11,7 @@ export default function AttendancePage() {
       <div className="flex justify-between items-end">
         <div>
           <h1 className="text-3xl font-bold text-primary font-headline">Attendance Tracker</h1>
-          <p className="text-muted-foreground mt-1">Log your work hours and view your attendance history.</p>
+          <p className="text-muted-foreground mt-1">Logs are automatically captured via Biometric and Face ID terminals.</p>
         </div>
         <Button variant="outline" className="border-primary text-primary hover:bg-primary/5">
           <Download className="h-4 w-4 mr-2" /> Export DTR
@@ -22,21 +22,21 @@ export default function AttendancePage() {
         <Card className="shadow-md border-t-4 border-t-accent">
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-2">
-              <Clock className="h-5 w-5 text-accent" /> Check In / Out
+              <Clock className="h-5 w-5 text-accent" /> Daily Status
             </CardTitle>
-            <CardDescription>Log your attendance for today, May 22, 2024.</CardDescription>
+            <CardDescription>Current log for today, May 22, 2024.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center py-8">
-            <div className="text-5xl font-bold font-headline mb-8 text-primary">08:34 AM</div>
-            <div className="flex gap-4 w-full max-w-sm">
-              <Button className="flex-1 h-16 bg-primary hover:bg-primary/90 text-white font-bold text-lg rounded-xl shadow-lg">
-                <Play className="h-6 w-6 mr-2" /> Check In
-              </Button>
-              <Button variant="outline" className="flex-1 h-16 border-2 border-red-500 text-red-500 hover:bg-red-50 font-bold text-lg rounded-xl" disabled>
-                <StopCircle className="h-6 w-6 mr-2" /> Check Out
-              </Button>
+            <div className="text-5xl font-bold font-headline mb-4 text-primary">08:34 AM</div>
+            <Badge className="bg-green-500 hover:bg-green-600 mb-8 px-4 py-1 text-sm">
+              <ShieldCheck className="h-4 w-4 mr-2" /> Biometric Verified
+            </Badge>
+            
+            <div className="w-full p-4 rounded-xl bg-muted/30 border border-dashed flex items-center justify-center gap-3 text-muted-foreground">
+              <Fingerprint className="h-5 w-5" />
+              <span className="text-sm font-medium">Terminal Sync Active: HQ-SECTOR-04</span>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">Location: Main Office, Sector A</p>
+            <p className="mt-6 text-xs text-muted-foreground italic">Manual logging is disabled as per LGU security policy.</p>
           </CardContent>
         </Card>
 
@@ -76,7 +76,7 @@ export default function AttendancePage() {
       <Card className="shadow-sm">
         <CardHeader>
           <CardTitle className="font-headline">Recent Logs</CardTitle>
-          <CardDescription>Daily Time Record (DTR) entries for the current period.</CardDescription>
+          <CardDescription>Daily Time Record (DTR) entries captured from Biometric Terminals.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">
