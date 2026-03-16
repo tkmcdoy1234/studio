@@ -1,11 +1,31 @@
+'use client';
+
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Download, Fingerprint, ShieldCheck } from 'lucide-react';
+import { Clock, Download, Fingerprint, ShieldCheck, Loader2 } from 'lucide-react';
 import { mockAttendance } from '@/lib/mock-data';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AttendancePage() {
+  const { toast } = useToast();
+  const [isExporting, setIsExporting] = useState(false);
+
+  const handleExportDTR = () => {
+    setIsExporting(true);
+    
+    // Simulate a secure export process
+    setTimeout(() => {
+      setIsExporting(false);
+      toast({
+        title: "DTR Export Successful",
+        description: "Your official Daily Time Record for May 2024 has been generated and downloaded.",
+      });
+    }, 2000);
+  };
+
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
       <div className="flex justify-between items-end">
@@ -13,8 +33,23 @@ export default function AttendancePage() {
           <h1 className="text-3xl font-bold text-primary font-headline">Attendance Tracker</h1>
           <p className="text-muted-foreground mt-1">Logs are automatically captured via Biometric and Face ID terminals.</p>
         </div>
-        <Button variant="outline" className="border-primary text-primary hover:bg-primary/5">
-          <Download className="h-4 w-4 mr-2" /> Export DTR
+        <Button 
+          variant="outline" 
+          className="border-primary text-primary hover:bg-primary/5 min-w-[140px]"
+          onClick={handleExportDTR}
+          disabled={isExporting}
+        >
+          {isExporting ? (
+            <>
+              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              Processing...
+            </>
+          ) : (
+            <>
+              <Download className="h-4 w-4 mr-2" />
+              Export DTR
+            </>
+          )}
         </Button>
       </div>
 
