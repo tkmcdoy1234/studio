@@ -38,16 +38,16 @@ export type AttendanceLog = {
 };
 
 export const currentUser: Employee = {
-  id: 'HR001',
-  name: 'Admin Reyes',
-  role: 'HR',
-  department: 'Human Resource Management Office',
-  avatar: 'https://picsum.photos/seed/hradmin/200/200',
-  email: 'a.reyes@lgu-city.gov.ph',
-  personalEmail: 'admin.reyes@email.com',
-  mobile: '+63 999 888 7777',
-  emergencyContact: 'Roberto Reyes (Father)',
-  emergencyPhone: '+63 999 111 2222',
+  id: 'EMP001',
+  name: 'Maria Santos',
+  role: 'Employee',
+  department: 'City Health Office',
+  avatar: 'https://picsum.photos/seed/maria/200/200',
+  email: 'm.santos@lgu-city.gov.ph',
+  personalEmail: 'maria.santos@email.com',
+  mobile: '+63 912 345 6789',
+  emergencyContact: 'Juan Santos (Spouse)',
+  emergencyPhone: '+63 912 000 1111',
 };
 
 export const mockLeaveCredits: LeaveCredit[] = [
@@ -83,11 +83,11 @@ export const mockLeaveRequests: LeaveRequest[] = [
 ];
 
 export const mockAttendance: AttendanceLog[] = [
-  { id: 'A001', date: '2024-05-01', checkIn: '07:55 AM', checkOut: '05:05 PM', status: 'On Time' },
-  { id: 'A002', date: '2024-05-02', checkIn: '08:15 AM', checkOut: '05:00 PM', status: 'Late' },
-  { id: 'A003', date: '2024-05-03', checkIn: '07:50 AM', checkOut: '05:10 PM', status: 'On Time' },
-  { id: 'A004', date: '2024-05-04', checkIn: '07:58 AM', checkOut: '05:02 PM', status: 'On Time' },
-  { id: 'A005', date: '2024-05-05', checkIn: '08:02 AM', checkOut: '05:00 PM', status: 'On Time' },
+  { id: 'A001', date: '2024-05-22', checkIn: '08:34 AM', checkOut: 'Pending', status: 'On Time' },
+  { id: 'A002', date: '2024-05-21', checkIn: '07:55 AM', checkOut: '05:05 PM', status: 'On Time' },
+  { id: 'A003', date: '2024-05-20', checkIn: '08:15 AM', checkOut: '05:00 PM', status: 'Late' },
+  { id: 'A004', date: '2024-05-19', checkIn: '07:50 AM', checkOut: '05:10 PM', status: 'On Time' },
+  { id: 'A005', date: '2024-05-18', checkIn: '07:58 AM', checkOut: '05:02 PM', status: 'On Time' },
 ];
 
 export const pendingApprovals: LeaveRequest[] = [
