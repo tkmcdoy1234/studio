@@ -16,14 +16,42 @@ export default function AttendancePage() {
   const handleExportDTR = () => {
     setIsExporting(true);
     
-    // Simulate a secure export process
+    // Simulate a secure export process with a real file download trigger
     setTimeout(() => {
-      setIsExporting(false);
-      toast({
-        title: "DTR Export Successful",
-        description: "Your official Daily Time Record for May 2024 has been generated and downloaded.",
-      });
-    }, 2000);
+      try {
+        // Generate CSV content from mock data
+        const headers = ["Date", "Time In", "Time Out", "Status", "Total Hours"].join(",");
+        const rows = mockAttendance.map(log => 
+          `"${log.date}","${log.checkIn}","${log.checkOut}","${log.status}","8h 10m"`
+        ).join("\n");
+        const csvContent = headers + "\n" + rows;
+        
+        // Create a blob and trigger download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `DTR_Export_Maria_Santos_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        setIsExporting(false);
+        toast({
+          title: "DTR Export Successful",
+          description: "Your official Daily Time Record has been generated and downloaded as a CSV file.",
+        });
+      } catch (error) {
+        console.error("Export failed:", error);
+        setIsExporting(false);
+        toast({
+          variant: "destructive",
+          title: "Export Failed",
+          description: "There was an error generating your DTR. Please try again.",
+        });
+      }
+    }, 1500);
   };
 
   return (
